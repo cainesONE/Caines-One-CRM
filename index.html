@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caines One Brakes & More - Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B4513;
+            --secondary: #D2691E;
+            --dark: #1A1A1A;
+            --light: #F9F6F0;
+            --accent: #FFD700;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--light); color: var(--dark); }
+        .sidebar { background: var(--dark); color: white; min-height: 100vh; }
+        .nav-item { padding: 1rem; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 1rem; }
+        .nav-item:hover, .nav-item.active { background: var(--primary); }
+        .card { background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 1.5rem; }
+        .logo-img { max-height: 60px; width: auto; }
+        .status-badge { padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 600; }
+        .status-urgent { background: #fee2e2; color: #991b1b; }
+        .status-ready { background: #dcfce7; color: #166534; }
+    </style>
+</head>
+<body>
+
+<div id="app" class="flex">
+    <!-- Sidebar Navigation -->
+    <div class="sidebar w-64 flex flex-col">
+        <div class="p-4 border-b border-gray-800 flex items-center gap-3">
+            <img src="https://raw.githubusercontent.com/cainesONE/Caines-One-CRM/main/logo.png" onerror="this.src='https://via.placeholder.com/50?text=C1'" alt="Logo" class="logo-img rounded-full">
+            <div>
+                <h1 class="font-bold text-lg leading-tight">Caines One</h1>
+                <p class="text-xs text-gray-400">Brakes & More</p>
+            </div>
+        </div>
+        <nav class="flex-1 mt-4">
+            <div class="nav-item active" onclick="switchTab('dashboard')"><i class="fa-solid fa-chart-line"></i> Dashboard</div>
+            <div class="nav-item" onclick="switchTab('dispatch')"><i class="fa-solid fa-clipboard-list"></i> Dispatch & Carfax</div>
+            <div class="nav-item" onclick="switchTab('inventory')"><i class="fa-solid fa-tools"></i> Inventory & Parts</div>
+            <div class="nav-item" onclick="switchTab('accounting')"><i class="fa-solid fa-receipt"></i> Accounting & Stripe</div>
+            <div class="nav-item" onclick="switchTab('website')"><i class="fa-solid fa-globe"></i> Company Website</div>
+        </nav>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+        <!-- Top Header -->
+        <header class="bg-white border-b border-gray-200 p-4 flex justify-between items-center">
+            <h2 id="page-title" class="text-xl font-bold text-gray-800">Owner CRM Dashboard</h2>
+            <div class="flex items-center gap-4">
+                <span class="text-xs bg-green-100 text-green-800 px-3 py-1 rounded-full border border-green-200 font-semibold">
+                    <i class="fa-solid fa-circle text-green-500 mr-1 animate-pulse"></i> System Live
+                </span>
+                <div class="flex items-center gap-2 border-l pl-4">
+                    <img src="https://ui-avatars.com/api/?name=Ronald+Caines&background=8B4513&color=fff" class="w-9 h-9 rounded-full">
+                    <span class="text-sm font-medium">Ronald Caines</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Panels -->
+        <main class="flex-1 overflow-y-auto p-6">
+            
+            <!-- DASHBOARD PANEL -->
+            <div id="panel-dashboard" class="space-y-6">
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="card bg-gradient-to-br from-blue-50 to-indigo-50 border-l-4 border-blue-500">
+                        <p class="text-sm text-gray-500 font-medium">Daily Revenue</p>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-1">$1,250.00</h3>
+                        <p class="text-xs text-green-600 mt-1"><i class="fa-solid fa-arrow-up mr-1"></i>12% from yesterday</p>
+                    </div>
+                    <div class="card bg-gradient-to-br from-green-50 to-emerald-50 border-l-4 border-green-500">
+                        <p class="text-sm text-gray-500 font-medium">Active Jobs</p>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-1">4</h3>
+                        <p class="text-xs text-gray-500 mt-1">2 in progress, 2 pending</p>
+                    </div>
+                    <div class="card bg-gradient-to-br from-amber-50 to-orange-50 border-l-4 border-amber-500">
+                        <p class="text-sm text-gray-500 font-medium">Low Stock Alerts</p>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-1">3</h3>
+                        <p class="text-xs text-red-600 mt-1">Needs reorder immediately</p>
+                    </div>
+                    <div class="card bg-gradient-to-br from-purple-50 to-pink-50 border-l-4 border-purple-500">
+                        <p class="text-sm text-gray-500 font-medium">Customer CSAT</p>
+                        <h3 class="text-2xl font-bold text-gray-800 mt-1">4.9/5</h3>
+                        <p class="text-xs text-gray-500 mt-1">Across 128 reviews</p>
+                    </div>
+                </div>
+
+                <!-- Live Command Center Table -->
+                <div class="card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-bold text-gray-800">Active Bay Dispatch & Waivers</h3>
+                        <button onclick="switchTab('dispatch')" class="text-sm text-amber-600 hover:underline font-semibold">View All Jobs</button>
+                    </div>
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-gray-200 text-gray-400 text-sm font-semibold">
+                                <th class="pb-3">Vehicle / Client</th>
+                                <th class="pb-3">Service Required</th>
+                                <th class="pb-3">Carfax Status</th>
+                                <th class="pb-3">Waiver Status</th>
+                                <th class="pb-3">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100 text-sm">
+                            <tr>
+                                <td class="py-4">
+                                    <p class="font-semibold text-gray-800">2018 Ford F-150</p>
+                                    <p class="text-xs text-gray-500">Marcus Johnson</p>
+                                </td>
+                                <td class="py-4"><span class="bg-gray-100 px-2 py-1 rounded text-xs font-medium">Brake Pad Replacement</span></td>
+                                <td class="py-4"><span class="status-badge status-ready"><i class="fa-solid fa-check-circle mr-1"></i>Clean History</span></td>
+                                <td class="py-4"><span class="status-badge status-urgent"><i class="fa-solid fa-exclamation-triangle mr-1"></i>Pending Signature</span></td>
+                                <td class="py-4"><button onclick="loadJobDetails('F-150')" class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded text-xs transition">Supervise Job</button></td>
+                            </tr>
+                            <tr>
+                                <td class="py-4">
+                                    <p class="font-semibold text-gray-800">2020 Toyota Camry</p>
+                                    <p class="text-xs text-gray-500">Sarah Jenkins</p>
+                                </td>
+                                <td class="py-4"><span class="bg-gray-100 px-2 py-1 rounded text-xs font-medium">Severe Oil Consumption</span></td>
+                                <td class="py-4"><span class="status-badge status-ready">Mileage Verified</span></td>
+                                <td class="py-4"><span class="status-badge bg-blue-100 text-blue-800">Signed & Approved</span></td>
+                                <td class="py-4"><button onclick="loadJobDetails('Camry')" class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded text-xs transition">Supervise Job</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- DISPATCH & CARFAX PANEL -->
+            <div id="panel-dispatch" class="hidden space-y-6">
+                <div class="card grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="md:col-span-1 border-r pr-6 space-y-4">
+                        <h3 class="font-bold text-gray-800 text-base">Vehicle Intake & VIN Check</h3>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Enter 17-Digit VIN</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="vin-input" placeholder="1FTFW1ED9JFK..." class="flex-1 border rounded p-2 text-sm uppercase font-mono">
+                                <button onclick="runCarfaxCheck()" class="bg-gray-800 hover:bg-black text-white px-4 py-2 rounded text-sm font-semibold">Verify VIN</button>
+                            </div>
+                        </div>
+                        <div id="carfax-results" class="hidden p-4 bg-gray-50 rounded-lg border">
+                            <h4 class="font-bold text-sm text-gray-800 mb-2 flex items-center gap-2"><i class="fa-solid fa-car-burst text-amber-600"></i> Carfax Intelligence</h4>
+                            <ul class="text-xs space-y-1.5 text-gray-600" id="carfax-data-list"></ul>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2 space-y-4">
+                        <h3 class="font-bold text-gray-800 text-base">Digital Waiver & Condition Report Builder</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="border p-3 rounded cursor-pointer hover:bg-gray-50 flex items-center gap-3">
+                                <input type="checkbox" checked class="w-4 h-4 text-amber-600 rounded">
+                                <div>
+                                    <p class="text-sm font-semibold text-gray-800">No Oil / Low Oil Waiver</p>
+                                    <p class="text-xs text-gray-500">Protects against engine seizure liability.</p>
+                                </div>
+                            </label>
+                            <label class="border p-3 rounded cursor-pointer hover:bg-gray-50 flex items-center gap-3">
+                                <input type="checkbox" checked class="w-4 h-4 text-amber-600 rounded">
+                                <div>
+                                    <p class="text-sm font-semibold text-gray-800">Mechanic's Lien Notice</p>
+                                    <p class="text-xs text-gray-500">Legal right to hold vehicle for unpaid balance.</p>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="p-4 bg-amber-50 border border-amber-200 rounded text-xs text-amber-900 space-y-1">
+                            <p class="font-bold"><i class="fa-solid fa-scale-balanced mr-1"></i> Legally Binding Clause Preview:</p>
+                            <p>"客戶承認車輛在抵達時存在嚴重機油短缺或機械問題。本人授權 Caines One Brakes & More 進行維修，並理解若未結清款項，店家有權依法對車輛行使留置權。"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INVENTORY & PARTS PANEL -->
+            <div id="panel-inventory" class="hidden space-y-6">
+                <div class="card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-bold text-gray-800">Real-Time Parts & Inventory Tracking</h3>
+                        <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded text-sm font-semibold"><i class="fa-solid fa-plus mr-1"></i> Add New Part</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="border p-4 rounded-lg bg-red-50 border-red-200">
+                            <span class="text-xs text-red-600 font-bold uppercase tracking-wider">Critical Low Stock</span>
+                            <h4 class="font-bold text-gray-800 text-lg mt-1">Ceramic Brake Pads (Front)</h4>
+                            <p class="text-xs text-gray-600 mt-1">Quantity Remaining: <span class="font-bold text-red-600">2 Sets</span></p>
+                            <button class="mt-3 w-full bg-red-600 hover:bg-red-700 text-white py-1.5 rounded text-xs font-semibold transition">Auto-Restock via Vendor</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACCOUNTING & STRIPE PANEL -->
+            <div id="panel-accounting" class="hidden space-y-6">
+                <div class="card max-w-2xl mx-auto">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 border-b pb-2">Stripe Payment Gateway Integration</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Live Stripe Publishable Key</label>
+                            <input type="password" value="pk_live_51M..." disabled class="w-full border rounded p-2 bg-gray-50 text-sm font-mono text-gray-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-1">Live Stripe Secret Key</label>
+                            <input type="password" value="sk_live_51M..." disabled class="w-full border rounded p-2 bg-gray-50 text-sm font-mono text-gray-500">
+                        </div>
+                        <div class="p-4 bg-blue-50 rounded text-xs text-blue-800">
+                            <i class="fa-solid fa-shield-halved mr-1 font-bold"></i> Payout accounts verified. All customer invoices generated below will automatically include a secure Stripe payment link.
+                        </div>
+                        <button onclick="previewInvoice()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded text-sm transition">Generate & Preview Customer Invoice</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMPANY WEBSITE PANEL -->
+            <div id="panel-website" class="hidden space-y-6">
+                <div class="card text-center max-w-3xl mx-auto border-2 border-dashed border-amber-300 p-8 bg-amber-50/20">
+                    <img src="https://raw.githubusercontent.com/cainesONE/Caines-One-CRM/main/logo.png" onerror="this.src='https://via.placeholder.com/150?text=Caines+One'" class="mx-auto h-24 mb-4 rounded-full shadow-lg">
+                    <h1 class="text-3xl font-extrabold text-gray-900">Caines One Brakes & More</h1>
+                    <p class="text-sm text-gray-600 mt-2 max-w-xl mx-auto">Honest Prices • Quality Work You Can Trust. Schedule your inspection or brake service online in seconds.</p>
+                    <div class="mt-6 flex justify-center gap-4">
+                        <button class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-lg font-bold shadow transition">Book Appointment Online</button>
+                        <button class="bg-gray-800 hover:bg-black text-white px-6 py-3 rounded-lg font-bold shadow transition">Request Diagnostic</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<script>
+    function switchTab(tabId) {
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('main > div').forEach(el => el.classList.add('hidden'));
+        
+        event.currentTarget.classList.add('active');
+        document.getElementById(`panel-${tabId}`).classList.remove('hidden');
+        
+        const titles = {
+            'dashboard': 'Owner CRM Dashboard',
+            'dispatch': 'Dispatch & Carfax Integration',
+            'inventory': 'Inventory & Part Tracking',
+            'accounting': 'Stripe Accounting Hub',
+            'website': 'Live Customer Booking Portal'
+        };
+        document.getElementById('page-title').innerText = titles[tabId];
+    }
+
+    function runCarfaxCheck() {
+        const vin = document.getElementById('vin-input').value;
+        if(vin.length < 10) { alert('Please enter a valid 17-character VIN.'); return; }
+        const list = document.getElementById('carfax-data-list');
+        list.innerHTML = `
+            <li class="flex items-center gap-1.5 text-green-700 font-semibold"><i class="fa-solid fa-check"></i> Odometer: 64,200 Miles Verified</li>
+            <li class="flex items-center gap-1.5 text-green-700 font-semibold"><i class="fa-solid fa-check"></i> No Reported Accidents</li>
+            <li class="flex items-center gap-1.5 text-amber-700 font-semibold"><i class="fa-solid fa-triangle-exclamation"></i> Recommended Service: Brake Fluid Flush Due</li>
+        `;
+        document.getElementById('carfax-results').classList.remove('hidden');
+    }
+
+    function previewInvoice() {
+        alert("Invoice #INV-2026-001 generated and synced to Stripe and Customer Portal!");
+    }
+</script>
+</body>
+</html>
